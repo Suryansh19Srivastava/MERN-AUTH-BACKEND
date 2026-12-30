@@ -68,10 +68,33 @@ const userResetPasswordValidator = () => {
     ]
 }
 
+const createProjectValidator = () => {
+    return [
+        body("name")
+        .notEmpty()
+        .withMessage("project name is required"),
+    body("description")
+        .optional()
+    ]
+}
+
+const addMembertoProjectValidator = () => {
+    return [
+        body("email")
+        .trim()
+        .notEmpty()
+        .withMessage("email is required")
+        .isEmail()
+        .withMessage("email is not valid")
+    ]
+}
+
 export {
     userRegisterValidator,
     userLoginValidator,
     userChangeCurrentPasswordValidator,
     userForgotPasswordValidator,
-    userResetPasswordValidator
+    userResetPasswordValidator,
+    createProjectValidator 
+
 }
