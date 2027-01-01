@@ -53,7 +53,20 @@ const createTask = asyncHandler(async (req, res) => {
 })
 
 const getTaskById = asyncHandler(async (req, res) => {
-    
+    const { taskId } = req.params;
+
+    const task = await Task.aggregate([
+        {
+            $match: {
+                _id: new mongoose.Types.ObjectId(taskId)
+            }
+        },
+        {
+            $lookup: {
+                
+            }
+        }
+    ])
 })
 
 const updateTask = asyncHandler(async (req, res) => {
